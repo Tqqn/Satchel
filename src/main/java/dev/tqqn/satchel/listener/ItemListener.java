@@ -2,6 +2,7 @@ package dev.tqqn.satchel.listener;
 
 import dev.tqqn.satchel.Satchel;
 import dev.tqqn.satchel.item.PluginItem;
+import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -21,6 +22,7 @@ public final class ItemListener implements Listener {
     @EventHandler
     public void onInteract(PlayerInteractEvent event) {
         if (event.getHand() != EquipmentSlot.HAND) return;
+        if (event.useItemInHand() == Event.Result.DENY) return;   // another listener already used this click
         final PluginItem.Click click = event.getAction().isRightClick() ? PluginItem.Click.RIGHT
                 : event.getAction().isLeftClick() ? PluginItem.Click.LEFT : null;
         if (click == null) return;
